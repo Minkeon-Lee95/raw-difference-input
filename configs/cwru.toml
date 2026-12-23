@@ -1,0 +1,331 @@
+name = "cwru"
+title = "CWRU"
+classes = ["IR", "OR", "Ball"]
+
+domains = [1730, 1750, 1772, 1797]  # rpm at 3, 2, 1 and 0 hp
+sampling_rate_hz = 12000
+segments_per_file = 39  # not read by the code
+upper_limit_hz = 4800  # 0.4 * sampling rate
+psd_precision = "float64"  # only changes the rounding
+
+training_defects_in = ["0.014", "0.021"]
+validation_defect_in = "0.007"
+
+[class_names]
+IR = "inner race fault"
+OR = "outer race fault, 6 o'clock position"
+Ball = "ball fault"
+
+# 48 kHz files, only for the lower limits
+[normal]
+sampling_rate_hz = 48000
+filter_taps = 203
+filter_cutoff_hz = 5400.0
+filter_attenuation_db = 80.0
+numbers = { 1797 = 97, 1772 = 98, 1750 = 99, 1730 = 100 }
+
+[paper]
+lower_limit_hz = { 1730 = 3200, 1750 = 1800, 1772 = 1900, 1797 = 3200 }
+
+# see inhouse.toml
+[protonet_initialization]
+values_per_cycle = 1228910
+values_before = { "DE" = 0, "NDE" = 27014, "DE-NDE" = 108056, "DE_NDE" = 243606, "DE_DE-NDE" = 325128 }
+cycles_default = 3
+cycles = { "1797_1730" = 0, "1730_1797" = 1, "1772_1750" = 2 }
+
+[bootstrap]
+protonet = { "DE" = 2111631332, "NDE" = 1730286731, "DE_NDE" = 2719455580 }
+ncc = { "DE" = 3373669867, "NDE" = 4146709480, "DE_NDE" = 2972542693 }
+resnet18_erm = { "DE" = 1244493489, "NDE" = 2081701993, "DE_NDE" = 421302336 }
+dddg = { "DE" = 1276598455, "NDE" = 2507267954, "DE_NDE" = 3262046010 }
+
+# number = official .mat file, samples is checked when it is read
+# order_seed gives the random order of the segments
+[[files]]
+number = 105
+class = "IR"
+defect_in = "0.007"
+speed = 1797
+samples = 121265
+order_seed = 3617401247
+
+[[files]]
+number = 106
+class = "IR"
+defect_in = "0.007"
+speed = 1772
+samples = 121991
+order_seed = 883468336
+
+[[files]]
+number = 107
+class = "IR"
+defect_in = "0.007"
+speed = 1750
+samples = 122136
+order_seed = 597388748
+
+[[files]]
+number = 108
+class = "IR"
+defect_in = "0.007"
+speed = 1730
+samples = 122917
+order_seed = 3034374074
+
+[[files]]
+number = 169
+class = "IR"
+defect_in = "0.014"
+speed = 1797
+samples = 121846
+order_seed = 1552042703
+
+[[files]]
+number = 170
+class = "IR"
+defect_in = "0.014"
+speed = 1772
+samples = 121846
+order_seed = 359134208
+
+[[files]]
+number = 171
+class = "IR"
+defect_in = "0.014"
+speed = 1750
+samples = 121846
+order_seed = 2774493468
+
+[[files]]
+number = 172
+class = "IR"
+defect_in = "0.014"
+speed = 1730
+samples = 121701
+order_seed = 1797173766
+
+[[files]]
+number = 209
+class = "IR"
+defect_in = "0.021"
+speed = 1797
+samples = 122136
+order_seed = 4219003639
+
+[[files]]
+number = 210
+class = "IR"
+defect_in = "0.021"
+speed = 1772
+samples = 121556
+order_seed = 3728543900
+
+[[files]]
+number = 211
+class = "IR"
+defect_in = "0.021"
+speed = 1750
+samples = 121846
+order_seed = 1046473808
+
+[[files]]
+number = 212
+class = "IR"
+defect_in = "0.021"
+speed = 1730
+samples = 121991
+order_seed = 1807616214
+
+[[files]]
+number = 130
+class = "OR"
+defect_in = "0.007"
+speed = 1797
+samples = 121991
+order_seed = 1490032439
+
+[[files]]
+number = 131
+class = "OR"
+defect_in = "0.007"
+speed = 1772
+samples = 122426
+order_seed = 2643181144
+
+[[files]]
+number = 132
+class = "OR"
+defect_in = "0.007"
+speed = 1750
+samples = 121410
+order_seed = 3382351284
+
+[[files]]
+number = 133
+class = "OR"
+defect_in = "0.007"
+speed = 1730
+samples = 122571
+order_seed = 2334648250
+
+[[files]]
+number = 197
+class = "OR"
+defect_in = "0.014"
+speed = 1797
+samples = 121846
+order_seed = 1677234051
+
+[[files]]
+number = 198
+class = "OR"
+defect_in = "0.014"
+speed = 1772
+samples = 122136
+order_seed = 1861374860
+
+[[files]]
+number = 199
+class = "OR"
+defect_in = "0.014"
+speed = 1750
+samples = 121846
+order_seed = 538221800
+
+[[files]]
+number = 200
+class = "OR"
+defect_in = "0.014"
+speed = 1730
+samples = 121991
+order_seed = 1535465866
+
+[[files]]
+number = 234
+class = "OR"
+defect_in = "0.021"
+speed = 1797
+samples = 122426
+order_seed = 1076595927
+
+[[files]]
+number = 235
+class = "OR"
+defect_in = "0.021"
+speed = 1772
+samples = 121991
+order_seed = 1322965404
+
+[[files]]
+number = 236
+class = "OR"
+defect_in = "0.021"
+speed = 1750
+samples = 122281
+order_seed = 2509187232
+
+[[files]]
+number = 237
+class = "OR"
+defect_in = "0.021"
+speed = 1730
+samples = 121991
+order_seed = 33071838
+
+[[files]]
+number = 118
+class = "Ball"
+defect_in = "0.007"
+speed = 1797
+samples = 122571
+order_seed = 2241956543
+
+[[files]]
+number = 119
+class = "Ball"
+defect_in = "0.007"
+speed = 1772
+samples = 121410
+order_seed = 2233439004
+
+[[files]]
+number = 120
+class = "Ball"
+defect_in = "0.007"
+speed = 1750
+samples = 121556
+order_seed = 1762052032
+
+[[files]]
+number = 121
+class = "Ball"
+defect_in = "0.007"
+speed = 1730
+samples = 121556
+order_seed = 4035056746
+
+[[files]]
+number = 185
+class = "Ball"
+defect_in = "0.014"
+speed = 1797
+samples = 121846
+order_seed = 2739062659
+
+[[files]]
+number = 186
+class = "Ball"
+defect_in = "0.014"
+speed = 1772
+samples = 122136
+order_seed = 717931080
+
+[[files]]
+number = 187
+class = "Ball"
+defect_in = "0.014"
+speed = 1750
+samples = 121991
+order_seed = 3909780524
+
+[[files]]
+number = 188
+class = "Ball"
+defect_in = "0.014"
+speed = 1730
+samples = 122136
+order_seed = 3316967642
+
+[[files]]
+number = 222
+class = "Ball"
+defect_in = "0.021"
+speed = 1797
+samples = 121991
+order_seed = 3982604191
+
+[[files]]
+number = 223
+class = "Ball"
+defect_in = "0.021"
+speed = 1772
+samples = 121701
+order_seed = 203170744
+
+[[files]]
+number = 224
+class = "Ball"
+defect_in = "0.021"
+speed = 1750
+samples = 122136
+order_seed = 3356269268
+
+[[files]]
+number = 225
+class = "Ball"
+defect_in = "0.021"
+speed = 1730
+samples = 122136
+order_seed = 899340502

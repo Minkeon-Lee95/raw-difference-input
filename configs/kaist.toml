@@ -1,0 +1,56 @@
+name = "kaist"
+title = "KAIST"
+classes = ["N", "OR", "Ball", "IR"]
+split_class_order = ["IR", "Ball", "OR", "N"]  # order of the random draws, changes the file split
+
+domains = [1360, 1596, 1668, 1958, 2350]  # names of the speed bins, also written in prepare.py
+sampling_rate_hz = 25600
+samples_per_file = 7680000
+upper_limit_hz = 10000  # accelerometer range
+psd_precision = "float32"  # only changes the rounding
+
+channels = ["bearingA_x", "bearingA_y", "bearingB_x", "bearingB_y"]  # columns of the vibration files
+de_channel = "bearingB_y"
+nde_channel = "bearingA_y"
+alignment_channel = "bearingB_x"  # only for the time offset of the speed record
+files_per_class = 7
+
+max_support_files = 3
+
+[class_names]
+N = "normal"
+OR = "outer"
+Ball = "ball"
+IR = "inner"
+
+# target files, the other five files of each class are source files
+# repeat1 and repeat2 are only used in the paired t-test
+[file_splits]
+main = [5, 6]
+repeat1 = [3, 4]
+repeat2 = [1, 2]
+
+[speed_bins]
+highest_center_rpm = 2350.0
+ratio = 1.2
+close_pair_ratio = 1.045
+half_width = 0.05
+half_width_close_pair = 0.02
+max_change = 0.10  # within a segment, relative to the center speed
+max_record_gap_s = 0.5  # segments on a longer gap in the speed record are dropped
+
+[paper]
+lower_limit_hz = { 1360 = 800, 1596 = 300, 1668 = 400, 1958 = 700, 2350 = 900 }
+
+# see inhouse.toml
+[protonet_initialization]
+values_per_cycle = 244282
+values_before = { "DE" = 0, "NDE" = 27018, "DE_NDE" = 108232, "DE_DE-NDE" = 162588, "DE-NDE" = 244282 }
+cycles_default = 3
+cycles = {}
+
+[bootstrap]
+protonet = { "DE" = 3167964023, "NDE" = 249944529, "DE_NDE" = 3093875779 }
+ncc = { "DE" = 2698105009, "NDE" = 2097069263, "DE_NDE" = 1010766917 }
+resnet18_erm = { "DE" = 4021032101, "NDE" = 1718293878, "DE_NDE" = 152089003 }
+dddg = { "DE" = 581853321, "NDE" = 1417575393, "DE_NDE" = 1743764782 }

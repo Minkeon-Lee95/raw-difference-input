@@ -1,0 +1,45 @@
+name = "mafaulda"
+title = "MAFAULDA"
+classes = ["N", "OR", "Cage", "Ball"]
+split_class_order = ["Ball", "OR", "N", "Cage"]  # order of the random draws, changes the file split
+
+domains = [1001, 1198, 1444, 1751, 2089, 2525, 3041, 3656]  # names of the speed bins (center in rpm)
+sampling_rate_hz = 51200  # not 50 kHz, see data/README.md
+samples_per_file = 250000
+segments_per_file = 18
+upper_limit_hz = 5000  # accelerometer range
+psd_precision = "float32"  # only changes the rounding
+
+de_column = 3  # counted from 0
+nde_column = 6
+
+max_support_files = 3
+
+[class_names]
+N = "normal"
+OR = "underhang/outer_race/0g"
+Cage = "underhang/cage_fault/0g"
+Ball = "underhang/ball_fault/0g"
+
+# Two normal-class files per bin, given by their file names (rotational frequency in Hz).
+# Fault files up to margin_hz outside this range are in the same bin.
+[speed_bins]
+margin_hz = 0.5
+highest_frequency_hz = 61.44  # faster fault files are not used
+normal_files_hz = { 1001 = [16.1792, 17.2032], 1198 = [19.6608, 20.2752], 1444 = [23.552, 24.576], 1751 = [28.8768, 29.4912], 2089 = [34.2016, 35.4304], 2525 = [41.7792, 42.3936], 3041 = [49.5616, 51.8144], 3656 = [60.416, 61.44] }
+
+[paper]
+lower_limit_hz = { 1001 = 600, 1198 = 500, 1444 = 500, 1751 = 300, 2089 = 500, 2525 = 900, 3041 = 900, 3656 = 900 }
+
+# see inhouse.toml
+[protonet_initialization]
+values_per_cycle = 244282
+values_before = { "DE" = 0, "NDE" = 27018, "DE_NDE" = 108232, "DE_DE-NDE" = 162588, "DE-NDE" = 244282 }
+cycles_default = 3
+cycles = {}
+
+[bootstrap]
+protonet = { "DE" = 3776147709, "NDE" = 64320468, "DE_NDE" = 3432147562 }
+ncc = { "DE" = 2917235380, "NDE" = 211384554, "DE_NDE" = 2130278031 }
+resnet18_erm = { "DE" = 2765661990, "NDE" = 311538527, "DE_NDE" = 2612645085 }
+dddg = { "DE" = 2324621427, "NDE" = 163463275, "DE_NDE" = 748359341 }

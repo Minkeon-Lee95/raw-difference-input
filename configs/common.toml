@@ -1,0 +1,15 @@
+segment_s = 0.5
+overlap = 0.5
+bandwidth_hz = 100
+hann_variance_factor = 1.924  # Hann window, 50 PSD values per band; recompute if segment_s or bandwidth_hz changes
+
+seeds = [42, 43, 44, 45, 46]
+max_shots = 10
+
+# "-" is the difference channel, "_" joins two channels
+inputs = ["DE", "NDE", "DE-NDE", "DE_NDE", "DE_DE-NDE"]
+raw_inputs = ["DE", "NDE", "DE_NDE"]
+
+bootstrap_resamples = 10000
+bootstrap_seed = 20261026  # used together with [bootstrap] of the dataset
+test_datasets = ["inhouse", "kaist", "mafaulda"]  # paired t-test and Holm adjustment

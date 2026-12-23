@@ -1,0 +1,34 @@
+name = "inhouse"
+title = "In-house test bed"
+classes = ["N", "OR", "Ecc"]  # label = position in this list
+split_class_order = ["OR", "N", "Ecc"]  # order of the random draws, changes the file split
+
+domains = [1200, 1500, 1551, 1800]  # rpm
+sampling_rate_hz = 12800
+upper_limit_hz = 5000  # accelerometer range or 0.4 * sampling rate, the lower one
+psd_precision = "float32"  # only changes the rounding
+trim_s = 3.0  # cut at both ends of each file
+
+max_support_files = 3  # per class, one file is always left as the query file
+
+[class_names]
+N = "normal"
+OR = "outer_race_fault"
+Ecc = "eccentricity"
+
+[paper]  # step 2 compares its result with these
+lower_limit_hz = { 1200 = 600, 1500 = 700, 1551 = 800, 1800 = 900 }
+
+# Random values drawn before the ProtoNet encoder is created: cycles * values_per_cycle + values_before.
+# They fix the initial weights. cycles is given as source_target, the other pairs use cycles_default.
+[protonet_initialization]
+values_per_cycle = 244282
+values_before = { "DE" = 0, "NDE" = 27018, "DE_NDE" = 108232, "DE_DE-NDE" = 162588, "DE-NDE" = 244282 }
+cycles_default = 3
+cycles = { "1500_1800" = 0, "1500_1551" = 1, "1800_1500" = 2 }
+
+[bootstrap]
+protonet = { "DE" = 2318154458, "NDE" = 2796878325, "DE_NDE" = 247752471 }
+ncc = { "DE" = 142667925, "NDE" = 1079314750, "DE_NDE" = 1351560451 }
+resnet18_erm = { "DE" = 623541658, "NDE" = 3502751266, "DE_NDE" = 4030119312 }
+dddg = { "DE" = 3734321955, "NDE" = 1652623948, "DE_NDE" = 2909393937 }

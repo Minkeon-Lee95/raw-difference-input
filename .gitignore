@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+# prepared data and scores
+/work/
+/results/
+# public datasets
+/data/cwru/
+/data/kaist/
+/data/mafaulda/
+# code of other repositories
+/third_party/udtl/
+/third_party/dddg/

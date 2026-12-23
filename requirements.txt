@@ -1,0 +1,9 @@
+# Python 3.12.13. The version of SciPy below requires Python 3.12 or later, and the configuration
+# files are read with tomllib, which requires Python 3.11 or later.
+numpy==2.4.4
+scipy==1.18.0
+pandas==3.0.5
+scikit-learn==1.9.0
+# Steps 4 to 6 only. The runs of the paper used the build for CUDA 12.8 (2.11.0+cu128). README.md
+# gives its installation command.
+torch==2.11.0
